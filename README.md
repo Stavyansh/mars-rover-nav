@@ -1,6 +1,6 @@
 # Mars rover autonomous navigation (simulation)
 
-Status: all 10 stages done. Given science targets and a battery, the rover chooses which are worth visiting, works out its own position (SLAM), labels terrain with a neural network, builds its own map, feels how slippery sand is, and plans and replans its way there. Simulation only.
+Status: all 11 stages done. Given science targets and a battery, the rover chooses which are worth visiting, works out its own position (SLAM), labels terrain with a neural network (also tested on real Curiosity photos), builds its own map, feels how slippery sand is, and plans and replans its way there. Simulation only.
 
 ![Demo: one full mission, 6x speed](docs/img/demo.gif)
 
@@ -31,6 +31,10 @@ The rover finds its own position from camera, IMU and wheels (add `position:=tru
 
 ![SLAM position error](docs/img/slam.png)
 
+On real Curiosity photos (AI4Mars, NASA JPL, CC-BY-4.0, [doi:10.5281/zenodo.15995036](https://doi.org/10.5281/zenodo.15995036)), the simulation-trained network scores only 0.22 mean IoU on the expert test set. Trained on real labels, it scores 0.64. Starting from the simulation weights helped only when real labels were scarce: with 144 photos it scored 0.52 against 0.48, over 3 random subsets. Rocks stay hard, at 0.08. Details and limits: [lesson 11](docs/lessons/11-real-mars.md).
+
+![Real Mars photos and the networks' labels](docs/img/real.png)
+
 ![Map built by camera](docs/img/explored.png)
 ![What the network sees](docs/img/segmentation.png)
 
@@ -56,5 +60,6 @@ Checks:
     python3 scripts/benchmark_mission.py 40    # the three rules without Gazebo
     python3 scripts/record_drive.py 5001; python3 scripts/score_slam.py 5001   # SLAM on a recorded drive
     scripts/final_slam.sh                      # stage 10 final numbers, about 2 hours
+    .venv/bin/python -m pytest -q training/test_real.py; scripts/real_grid.sh   # stage 11, real photos (fetch first, see lesson 11)
 
-Lessons: [1. The world](docs/lessons/01-world.md), [2. The rover](docs/lessons/02-rover.md), [3. Planning](docs/lessons/03-planning.md), [4. Driving](docs/lessons/04-driving.md), [5. Seeing](docs/lessons/05-seeing.md), [6. Mapping](docs/lessons/06-mapping.md), [7. Replanning](docs/lessons/07-replanning.md), [8. Slip](docs/lessons/08-slip.md), [9. Mission](docs/lessons/09-mission.md), [10. SLAM](docs/lessons/10-slam.md)
+Lessons: [1. The world](docs/lessons/01-world.md), [2. The rover](docs/lessons/02-rover.md), [3. Planning](docs/lessons/03-planning.md), [4. Driving](docs/lessons/04-driving.md), [5. Seeing](docs/lessons/05-seeing.md), [6. Mapping](docs/lessons/06-mapping.md), [7. Replanning](docs/lessons/07-replanning.md), [8. Slip](docs/lessons/08-slip.md), [9. Mission](docs/lessons/09-mission.md), [10. SLAM](docs/lessons/10-slam.md), [11. Real Mars photos](docs/lessons/11-real-mars.md)

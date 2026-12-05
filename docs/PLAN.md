@@ -39,6 +39,7 @@ Algorithms live in plain Python files with no ROS imports; nodes are thin wrappe
 | 8 | Sand slip + slip estimation | Terramechanics, estimation | Slip error measured; triggers replans |
 | 9 | Science targets + energy budget | Orienteering problem, value vs risk | Beats nearest-first over many seeds |
 | 10 | SLAM: the rover finds its own position | Visual odometry, sensor fusion, loop closure, pose graph | Missions work without the simulator's position |
+| 11 | Real Mars images (AI4Mars) | Domain gap, transfer learning, label noise, fair test splits | Scored on NASA's expert-labelled Curiosity test set |
 
 Planning comes before AI on purpose: with a perfect map, any failure in stages 3-4
 is a planner or control bug. Later failures can then be blamed on perception.
@@ -61,6 +62,24 @@ then mission safety and points against the runs with the true position.
 Still given: the start pose, which defines the map's origin. The battery and sand nodes keep the
 true pose, because they play the part of nature.
 
+## Stage 11 in steps
+
+Until now the terrain network has only seen our own simulated pictures. AI4Mars (NASA JPL,
+CC-BY-4.0) has Curiosity navigation-camera photos labelled by volunteers (train) and by rover
+planners (test), with almost our classes: soil, bedrock, sand, big rock.
+
+- 11a Fetch only Curiosity's NAVCAM part of the 16 GB zip; check labels, masks, image format.
+- 11b Zero-shot: the simulation-trained network on real photos, unchanged. Expected to be poor
+  (colour vs grey camera, rendered vs real texture); the point is to measure by how much.
+- 11c Train on real labels. Validation split by time (sol), not at random, because neighbouring
+  photos show the same place and would leak.
+- 11d Does simulation help? Train with 1 %, 10 % and 100 % of the real labels, starting from
+  scratch or from the simulation-trained weights.
+- 11e Export the real-trained network; overlays on real photos for the README.
+
+Rules: the expert test set (322 images) is scored once per final model, never used to choose
+settings. All three test versions (min1/2/3: how many experts had to agree) are reported.
+
 ## Progress
 
 - Stage 1 done: scripts/verify_world.py passes.
@@ -79,6 +98,8 @@ true pose, because they play the part of nature.
 - Stage 10 done: SLAM (camera, IMU, wheels, loop closure) replaces the simulator's position. Final
   drives: worst error 0.12 to 1.02 m over 135 to 212 m. Missions: 5 of 6 passed, the same as with the
   simulator's position, 117 against 119 points. One SLAM run tilted to 34 degrees; a rerun passed.
+- Stage 11 done: on AI4Mars expert test photos, the simulation network scores 0.22 mean IoU and real training 0.64.
+  Simulation weights help only with 1 % of labels (0.52 against 0.48, 3 seeds). Export to ONNX was not done.
 - The rover was changed from skid steering to steered corner wheels during stage 6.
 
 ## Known simplifications
@@ -92,6 +113,7 @@ true pose, because they play the part of nature.
 - Energy constants are assumptions, and the battery uses the same formula as the mission planner.
 - Science targets are made up from the true map.
 - The rover does not drive up to a narrow gap to inspect it. In world 4205 this ended a mission with 0 points.
-- Segmentation is trained and tested on worlds from the same generator. Nothing is known about real images.
+- The rover uses the simulation-trained network, which scores 0.22 on real Curiosity photos (lesson 11).
+  A network trained on real photos exists but is not wired into the rover.
 - Rocks are smooth ellipsoids.
 - White pixels show in the top-down render on some steep ground. Cause not investigated.

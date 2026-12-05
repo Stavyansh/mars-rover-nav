@@ -1,0 +1,23 @@
+Stage 11: terrain network on real Curiosity NAVCAM photos (AI4Mars, NASA JPL, CC-BY-4.0,
+https://doi.org/10.5281/zenodo.15995036). Mean IoU over soil, sand, bedrock, rock.
+val: 1600 photos split by time; test_minK: 322 expert-labelled photos, K experts agreed.
+Train pool 14464 photos. 8000 steps, batch 24, 256x256 grey.
+
+run                                seed photos    val   min1   min2   min3  rock(min1)
+(Rows below: 8000 steps. An early 2000-step trial is left out.)
+simulation network, unchanged         -      -  0.241  0.223  0.226  0.231  0.004
+scratch, 100% of labels               0  14464  0.756  0.640  0.687  0.748  0.075
+sim, 100% of labels                   0  14464  0.756  0.641  0.687  0.744  0.080
+scratch, 10% of labels                0   1446  0.691  0.629  0.677  0.753  0.096
+sim, 10% of labels                    0   1446  0.696  0.623  0.671  0.744  0.096
+scratch, 1% of labels                 0    144  0.527  0.444  0.474  0.499  0.041
+sim, 1% of labels                     0    144  0.580  0.511  0.544  0.574  0.038
+scratch, 1% of labels                 1    144  0.562  0.509  0.549  0.604  0.066
+sim, 1% of labels                     1    144  0.577  0.525  0.572  0.669  0.137
+scratch, 1% of labels                 2    144  0.488  0.484  0.536  0.583  0.086
+sim, 1% of labels                     2    144  0.571  0.526  0.566  0.611  0.058
+
+1 % of labels (144 photos), mean (min..max) over seeds 0, 1, 2:
+  scratch  val 0.526 (0.488..0.562)  min1 0.479 (0.444..0.509)  min2 0.520  min3 0.562
+  sim      val 0.576 (0.571..0.580)  min1 0.521 (0.511..0.526)  min2 0.561  min3 0.618
+Starting from the simulation weights was better on every seed (val and all test sets).
