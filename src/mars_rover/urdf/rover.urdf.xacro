@@ -1,0 +1,302 @@
+<?xml version="1.0"?>
+<!--
+  Six-wheel rocker-bogie rover. x = forward, y = left, z = up. Metres, kg.
+
+  base_link origin = centre of the rocker pivot axis, 0.42 m above flat ground.
+
+  Side view:        [   body   ]
+                         O            O = rocker pivot (base_link)
+                    b _/   \_         b = bogie pivot
+                   /   \      \
+                (rear) (mid) (front)
+     x =         -0.5    0     +0.5
+
+  The bogie pivot is at x = -0.25 and carries 2 wheels; the front wheel is at +0.5
+  and is 1 wheel. 2 * 0.25 = 1 * 0.5, so all six wheels carry about the same load.
+-->
+<robot name="rover" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="wheel_r" value="0.15"/>
+  <xacro:property name="wheel_w" value="0.16"/>
+  <xacro:property name="wheel_m" value="1.5"/>
+  <xacro:property name="arm_y" value="0.30"/>      <!-- rocker and bogie arms -->
+  <xacro:property name="wheel_dy" value="0.12"/>   <!-- wheel centre, outward of the arm -->
+  <xacro:property name="pivot_z" value="0.42"/>    <!-- rocker pivot above flat ground -->
+  <xacro:property name="bogie_x" value="-0.25"/>
+  <xacro:property name="bogie_z" value="-0.12"/>   <!-- relative to the rocker pivot -->
+  <xacro:property name="axle_z" value="${wheel_r - pivot_z}"/>
+
+  <material name="white"><color rgba="0.85 0.85 0.82 1"/></material>
+  <material name="dark"><color rgba="0.12 0.12 0.13 1"/></material>
+  <material name="metal"><color rgba="0.55 0.56 0.58 1"/></material>
+  <material name="gold"><color rgba="0.75 0.55 0.2 1"/></material>
+
+  <!-- Inertia of a solid box: how hard it is to spin about each axis. -->
+  <xacro:macro name="box_inertial" params="m x y z xyz">
+    <inertial>
+      <origin xyz="${xyz}"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12}" iyy="${m*(x*x+z*z)/12}" izz="${m*(x*x+y*y)/12}"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- A visual tube from (0,0) to (x,z) in the side view. -->
+  <xacro:macro name="tube" params="x z">
+    <visual>
+      <origin xyz="${x/2} 0 ${z/2}" rpy="0 ${atan2(-z, x)} 0"/>
+      <geometry><box size="${sqrt(x*x+z*z)} 0.035 0.045"/></geometry>
+      <material name="metal"/>
+    </visual>
+  </xacro:macro>
+
+  <!-- Wheel link frame is rolled so its z axis is the axle (pointing left). -->
+  <xacro:macro name="wheel" params="name parent side_y x z">
+    <link name="${name}">
+      <inertial>
+        <mass value="${wheel_m}"/>
+        <inertia ixx="${wheel_m*(3*wheel_r*wheel_r+wheel_w*wheel_w)/12}"
+                 iyy="${wheel_m*(3*wheel_r*wheel_r+wheel_w*wheel_w)/12}"
+                 izz="${wheel_m*wheel_r*wheel_r/2}" ixy="0" ixz="0" iyz="0"/>
+      </inertial>
+      <visual>
+        <geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry>
+        <material name="dark"/>
+      </visual>
+      <!-- A bar across the hub, so you can see the wheel turn. -->
+      <visual>
+        <geometry><box size="${1.7*wheel_r} 0.03 ${wheel_w+0.01}"/></geometry>
+        <material name="metal"/>
+      </visual>
+      <collision>
+        <geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry>
+      </collision>
+    </link>
+    <joint name="${name}_joint" type="continuous">
+      <parent link="${parent}"/>
+      <child link="${name}"/>
+      <origin xyz="${x} ${side_y} ${z}" rpy="${-pi/2} 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="25" velocity="10"/>
+      <dynamics damping="0.05"/>
+    </joint>
+    <!-- fdir1 is the axle, so mu1 = sideways grip and mu2 = rolling-direction grip. -->
+    <gazebo reference="${name}">
+      <fdir1>0 0 1</fdir1>
+      <mu1>0.5</mu1>
+      <mu2>0.7</mu2>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- A corner: a vertical steering hinge straight above the wheel, with the wheel under it. -->
+  <xacro:macro name="corner" params="name parent side x z">
+    <link name="${name}_steer">
+      <xacro:box_inertial m="0.6" x="0.1" y="0.1" z="0.2" xyz="0 0 0.1"/>
+      <visual>
+        <origin xyz="0 ${-side*(wheel_w/2+0.02)} 0.09"/>
+        <geometry><box size="0.04 0.015 0.2"/></geometry>
+        <material name="metal"/>
+      </visual>
+      <visual>
+        <origin xyz="0 ${-side*wheel_w/4} 0.185"/>
+        <geometry><box size="0.05 ${wheel_w/2+0.05} 0.02"/></geometry>
+        <material name="gold"/>
+      </visual>
+    </link>
+    <joint name="${name}_steer_joint" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${name}_steer"/>
+      <origin xyz="${x} ${side*wheel_dy} ${z}"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-1.5" upper="1.5" effort="60" velocity="3"/>
+      <dynamics damping="0.5"/>
+    </joint>
+    <xacro:wheel name="${name}_wheel" parent="${name}_steer" side_y="0" x="0" z="0"/>
+  </xacro:macro>
+
+  <xacro:macro name="suspension" params="prefix side">
+    <link name="${prefix}_rocker">
+      <xacro:box_inertial m="2.0" x="0.75" y="0.04" z="0.15" xyz="0.1 0 -0.1"/>
+      <xacro:tube x="0.5" z="${axle_z + 0.2}"/>
+      <xacro:tube x="${bogie_x}" z="${bogie_z}"/>
+    </link>
+    <joint name="${prefix}_rocker_joint" type="revolute">
+      <parent link="base_link"/>
+      <child link="${prefix}_rocker"/>
+      <origin xyz="0 ${side*arm_y} 0"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-0.5" upper="0.5" effort="200" velocity="5"/>
+      <dynamics damping="8"/>
+    </joint>
+    <!-- Stand-in for the differential bar of a real rover: equal springs on both
+         sides hold the body near the average of the two rocker angles. -->
+    <gazebo reference="${prefix}_rocker_joint">
+      <springStiffness>60</springStiffness>
+      <springReference>0</springReference>
+    </gazebo>
+
+    <link name="${prefix}_bogie">
+      <xacro:box_inertial m="1.5" x="0.5" y="0.04" z="0.1" xyz="0 0 -0.07"/>
+      <xacro:tube x="0.25" z="${axle_z - bogie_z}"/>
+      <xacro:tube x="-0.25" z="${axle_z - bogie_z + 0.2}"/>
+    </link>
+    <joint name="${prefix}_bogie_joint" type="revolute">
+      <parent link="${prefix}_rocker"/>
+      <child link="${prefix}_bogie"/>
+      <origin xyz="${bogie_x} 0 ${bogie_z}"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-0.7" upper="0.7" effort="200" velocity="5"/>
+      <dynamics damping="1"/>
+    </joint>
+
+    <xacro:corner name="${prefix}_front" parent="${prefix}_rocker" side="${side}" x="0.5" z="${axle_z}"/>
+    <xacro:wheel name="${prefix}_mid_wheel" parent="${prefix}_bogie" side_y="${side*wheel_dy}" x="0.25" z="${axle_z - bogie_z}"/>
+    <xacro:corner name="${prefix}_rear" parent="${prefix}_bogie" side="${side}" x="-0.25" z="${axle_z - bogie_z}"/>
+  </xacro:macro>
+
+  <link name="base_link">
+    <xacro:box_inertial m="27" x="0.7" y="0.4" z="0.2" xyz="0 0 0.05"/>
+    <visual>
+      <origin xyz="0 0 0.05"/>
+      <geometry><box size="0.7 0.4 0.2"/></geometry>
+      <material name="white"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.1 0 0.16"/>
+      <geometry><box size="0.45 0.36 0.02"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <geometry><box size="0.04 ${2*arm_y} 0.04"/></geometry>
+      <material name="metal"/>
+    </visual>
+    <visual>
+      <origin xyz="0.25 0 0.37"/>
+      <geometry><cylinder radius="0.02" length="0.44"/></geometry>
+      <material name="metal"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.05"/>
+      <geometry><box size="0.7 0.4 0.2"/></geometry>
+    </collision>
+  </link>
+
+  <xacro:suspension prefix="left" side="1"/>
+  <xacro:suspension prefix="right" side="-1"/>
+
+  <!-- Mast camera, 1.04 m above ground, looking 20 degrees down. -->
+  <link name="camera_link">
+    <xacro:box_inertial m="0.5" x="0.08" y="0.2" z="0.07" xyz="0 0 0"/>
+    <visual>
+      <origin xyz="-0.05 0 0"/>
+      <geometry><box size="0.08 0.2 0.07"/></geometry>
+      <material name="gold"/>
+    </visual>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.30 0 0.62" rpy="0 ${radians(20)} 0"/>
+  </joint>
+  <!-- Cameras use a different axis rule: z = into the scene, x = right, y = down. -->
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+    <origin rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+  <gazebo reference="camera_link">
+    <sensor name="rgbd" type="rgbd_camera">
+      <always_on>1</always_on>
+      <update_rate>10</update_rate>
+      <topic>camera</topic>
+      <gz_frame_id>camera_optical_frame</gz_frame_id>
+      <camera>
+        <optical_frame_id>camera_optical_frame</optical_frame_id>
+        <horizontal_fov>1.4</horizontal_fov>
+        <image><width>640</width><height>480</height></image>
+        <clip><near>0.1</near><far>40</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <gazebo reference="base_link">
+    <sensor name="imu" type="imu">
+      <always_on>1</always_on>
+      <update_rate>100</update_rate>
+      <topic>imu</topic>
+      <gz_frame_id>base_link</gz_frame_id>
+    </sensor>
+  </gazebo>
+
+  <gazebo>
+    <!-- One motor per wheel and per steering hinge, each told a speed by drive_node.py. -->
+    <xacro:macro name="motor" params="joint">
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+        <joint_name>${joint}</joint_name>
+        <initial_velocity>0</initial_velocity>
+      </plugin>
+    </xacro:macro>
+    <xacro:motor joint="left_front_wheel_joint"/>
+    <xacro:motor joint="left_mid_wheel_joint"/>
+    <xacro:motor joint="left_rear_wheel_joint"/>
+    <xacro:motor joint="right_front_wheel_joint"/>
+    <xacro:motor joint="right_mid_wheel_joint"/>
+    <xacro:motor joint="right_rear_wheel_joint"/>
+    <xacro:motor joint="left_front_steer_joint"/>
+    <xacro:motor joint="left_rear_steer_joint"/>
+    <xacro:motor joint="right_front_steer_joint"/>
+    <xacro:motor joint="right_rear_steer_joint"/>
+    <!-- Lets sand_node.py make single wheels slip. Load per wheel: 46 kg * 3.71 / 6. -->
+    <plugin filename="gz-sim-wheel-slip-system" name="gz::sim::systems::WheelSlip">
+      <wheel link_name="left_front_wheel">
+        <slip_compliance_lateral>0</slip_compliance_lateral>
+        <slip_compliance_longitudinal>0</slip_compliance_longitudinal>
+        <wheel_normal_force>28.5</wheel_normal_force>
+        <wheel_radius>${wheel_r}</wheel_radius>
+      </wheel>
+      <wheel link_name="left_mid_wheel">
+        <slip_compliance_lateral>0</slip_compliance_lateral>
+        <slip_compliance_longitudinal>0</slip_compliance_longitudinal>
+        <wheel_normal_force>28.5</wheel_normal_force>
+        <wheel_radius>${wheel_r}</wheel_radius>
+      </wheel>
+      <wheel link_name="left_rear_wheel">
+        <slip_compliance_lateral>0</slip_compliance_lateral>
+        <slip_compliance_longitudinal>0</slip_compliance_longitudinal>
+        <wheel_normal_force>28.5</wheel_normal_force>
+        <wheel_radius>${wheel_r}</wheel_radius>
+      </wheel>
+      <wheel link_name="right_front_wheel">
+        <slip_compliance_lateral>0</slip_compliance_lateral>
+        <slip_compliance_longitudinal>0</slip_compliance_longitudinal>
+        <wheel_normal_force>28.5</wheel_normal_force>
+        <wheel_radius>${wheel_r}</wheel_radius>
+      </wheel>
+      <wheel link_name="right_mid_wheel">
+        <slip_compliance_lateral>0</slip_compliance_lateral>
+        <slip_compliance_longitudinal>0</slip_compliance_longitudinal>
+        <wheel_normal_force>28.5</wheel_normal_force>
+        <wheel_radius>${wheel_r}</wheel_radius>
+      </wheel>
+      <wheel link_name="right_rear_wheel">
+        <slip_compliance_lateral>0</slip_compliance_lateral>
+        <slip_compliance_longitudinal>0</slip_compliance_longitudinal>
+        <wheel_normal_force>28.5</wheel_normal_force>
+        <wheel_radius>${wheel_r}</wheel_radius>
+      </wheel>
+    </plugin>
+    <!-- True pose from the simulator. Stands in for a localisation system. -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_frame>map</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_topic>ground_truth/odom</odom_topic>
+      <tf_topic>ground_truth/tf</tf_topic>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+      <update_rate>50</update_rate>
+    </plugin>
+  </gazebo>
+</robot>

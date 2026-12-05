@@ -1,0 +1,13 @@
+build/
+install/
+log/
+__pycache__/
+.pytest_cache/
+.venv/
+data/
+*.pt
+# keep the small result summaries the README and lessons quote
+!data/
+data/*
+!data/*.txt
+!data/COLCON_IGNORE

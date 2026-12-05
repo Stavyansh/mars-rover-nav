@@ -1,0 +1,20 @@
+logs: /tmp/mission_rwa_654w
+[ok] world 4301, best: value 16 of 33, visited H > E > A; 72 m in 198 s, 4.2 of 15 kJ left; closest rock 1.43 m, worst tilt 24 deg, farthest from a target 0.61 m
+[ok] world 4301, nearest: value 17 of 33, visited B > H > A > D; 76 m in 220 s, 1.7 of 15 kJ left; closest rock 1.06 m, worst tilt 19 deg, farthest from a target 0.76 m
+[ok] world 4301, ratio: value 16 of 33, visited H > A > D; 68 m in 192 s, 4.1 of 15 kJ left; closest rock 1.03 m, worst tilt 15 deg, farthest from a target 0.76 m
+[ok] world 4302, best: value 12 of 34, visited E > B; 67 m in 220 s, 2.8 of 15 kJ left; closest rock 0.64 m, worst tilt 26 deg, farthest from a target 0.48 m
+[ok] world 4302, nearest: value 12 of 34, visited D > G > E; 50 m in 152 s, 4.9 of 15 kJ left; closest rock 0.62 m, worst tilt 21 deg, farthest from a target 0.76 m
+[ok] world 4302, ratio: value 12 of 34, visited E > B; 69 m in 240 s, 2.0 of 15 kJ left; closest rock 0.67 m, worst tilt 25 deg, farthest from a target 0.38 m
+[ok] world 4303, best: value 23 of 36, visited C > A > H > F; 78 m in 212 s, 1.4 of 15 kJ left; closest rock 0.70 m, worst tilt 18 deg, farthest from a target 0.25 m
+[ok] world 4303, nearest: value 12 of 36, visited D > C > A > G; 52 m in 162 s, 3.4 of 15 kJ left; closest rock 0.70 m, worst tilt 22 deg, farthest from a target 0.94 m
+[ok] world 4303, ratio: value 21 of 36, visited H > E > F; 61 m in 170 s, 4.4 of 15 kJ left; closest rock 1.00 m, worst tilt 22 deg, farthest from a target 0.25 m
+[ok] world 4304, best: value 32 of 50, visited H > A > B > D; 78 m in 230 s, 1.5 of 15 kJ left; closest rock 1.17 m, worst tilt 18 deg, farthest from a target 0.71 m
+[ok] world 4304, nearest: value 30 of 50, visited H > A > E > B; 66 m in 186 s, 3.0 of 15 kJ left; closest rock 1.33 m, worst tilt 16 deg, farthest from a target 0.25 m
+[ok] world 4304, ratio: value 32 of 50, visited H > A > B > D; 79 m in 232 s, 1.4 of 15 kJ left; closest rock 1.11 m, worst tilt 18 deg, farthest from a target 0.73 m
+[ok] world 4305, best: value 18 of 32, visited D > F > A > C; 64 m in 194 s, 2.4 of 15 kJ left; closest rock 1.41 m, worst tilt 19 deg, farthest from a target 0.78 m
+[ok] world 4305, nearest: value 15 of 32, visited D > F > A > B; 67 m in 208 s, 1.9 of 15 kJ left; closest rock 1.25 m, worst tilt 19 deg, farthest from a target 0.46 m
+[ok] world 4305, ratio: value 16 of 32, visited F > C > A; 66 m in 176 s, 4.8 of 15 kJ left; closest rock 1.35 m, worst tilt 18 deg, farthest from a target 0.25 m
+[ok] world 4306, best: value 6 of 26, visited F; 133 m in 372 s, 0.9 of 15 kJ left; closest rock 0.62 m, worst tilt 24 deg, farthest from a target 0.23 m
+[ok] world 4306, nearest: value 17 of 26, visited E > D > F > C; 59 m in 160 s, 3.9 of 15 kJ left; closest rock 0.84 m, worst tilt 23 deg, farthest from a target 0.95 m
+[ok] world 4306, ratio: value 18 of 26, visited D > F > C > A; 73 m in 204 s, 2.0 of 15 kJ left; closest rock 0.65 m, worst tilt 24 deg, farthest from a target 0.95 m
+ALL PASS

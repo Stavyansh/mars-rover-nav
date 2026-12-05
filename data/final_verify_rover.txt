@@ -1,0 +1,39 @@
+log: /tmp/verify_rover_xu0s5dws.log
+[ok] settles on pad: pivot 0.420 m above ground (design 0.42), tilt 0.30 deg
+     suspension deg: {'left_rocker': -0.3, 'left_bogie': 0.0, 'left_rear_steer': -0.0, 'left_front_steer': 0.0, 'right_rocker': -0.3, 'right_bogie': 0.0, 'right_rear_steer': 0.0, 'right_front_steer': -0.0}
+[ok] true pose is in world coordinates: spawned at (-24.0, -24.0), reported (-24.00, -24.00)
+[ok] IMU feels Mars gravity: z acceleration 3.71 m/s2
+     rates Hz (sim time): {'/imu': 100.0, '/camera/camera_info': 10.0, '/ground_truth/odom': 49.9, '/camera/depth': 10.0, '/camera/image': 10.0, '/joint_states': 49.9, '/odom/wheel': 49.9} | real-time factor 1.00
+[ok] camera keeps up: 10.0 Hz of 10
+[ok] drives straight: true 1.806 m, wheels say 1.806 m (-0.0%), heading change -0.0 deg
+[ok] depth camera agrees with true map: 221463 points under 12 m in camera_optical_frame, height error RMS 0.4 mm
+[ok] spins at 0.3 rad/s: true 185 deg, wheels say 166 deg, ratio 0.896, centre moved 0.00 m
+[ok] spins at 0.6 rad/s: true 390 deg, wheels say 344 deg, ratio 0.880, centre moved 0.00 m
+[ok] climbs 8 cm step: moved 2.69 of 3.0 m, worst body tilt 7 deg
+[ok] climbs 10 cm step: moved 2.68 of 3.0 m, worst body tilt 8 deg
+     12 cm step: stuck, moved 0.45 of 3.0 m, worst body tilt 1 deg
+     14 cm step: stuck, moved 0.45 of 3.0 m, worst body tilt 1 deg
+     15 cm step: stuck, moved 0.45 of 3.0 m, worst body tilt 1 deg
+[ok] 10 deg hill: moved 1.70 m, wheels rolled 1.71 m (slip 0%), parked creep 0.0 cm in 4 s
+[ok] 14 deg hill: moved 1.68 m, wheels rolled 1.71 m (slip 2%), parked creep 0.0 cm in 4 s
+[ok] 20 deg hill: moved 1.70 m, wheels rolled 1.71 m (slip 0%), parked creep 0.0 cm in 4 s
+     25 deg hill: moved 1.60 m, wheels rolled 1.71 m (slip 6%), parked creep 0.0 cm in 4 s, upright
+     30 deg hill: moved 0.01 m, wheels rolled 1.70 m (slip 99%), parked creep 0.0 cm in 4 s, upright
+     actual / commanded turn rate. Start heading relative to uphill, then command
+       0 deg  v 0.24 w 0.24:  up +1.06/+1.05  left +1.05/+1.07  down +1.06/+1.06  right +1.05/+1.05
+[ok] can turn at 0 deg: worst +1.05 of commanded
+       0 deg  v 0.00 w 0.30:  up +1.13/+1.14  left +1.15/+1.14  down +1.14/+1.14  right +1.13/+1.14
+[ok] can turn at 0 deg: worst +1.13 of commanded
+      14 deg  v 0.24 w 0.24:  up +0.99/+1.08  left +1.02/+0.96  down +1.01/+1.03  right +0.94/+0.95
+[ok] can turn at 14 deg: worst +0.94 of commanded
+      14 deg  v 0.00 w 0.30:  up +0.90/+0.94  left +0.90/+0.95  down +1.01/+0.94  right +0.89/+1.04
+[ok] can turn at 14 deg: worst +0.89 of commanded
+      20 deg  v 0.24 w 0.24:  up +0.95/+1.02  left +1.02/+0.95  down +1.06/+1.12  right +1.10/+1.00
+[ok] can turn at 20 deg: worst +0.95 of commanded
+      20 deg  v 0.00 w 0.30:  up +1.19/+1.17  left +1.11/+1.13  down +1.16/+1.16  right +1.11/+1.11
+[ok] can turn at 20 deg: worst +1.11 of commanded
+[ok] sand, 0 deg climb: slip 3%, formula 1%, parked creep 0.1 cm in 4 s
+[ok] sand, 6 deg climb: slip 29%, formula 22%, parked creep 0.3 cm in 4 s
+[ok] sand, 10 deg climb: slip 37%, formula 35%, parked creep 0.2 cm in 4 s
+[ok] sand, 15 deg climb: slip 54%, formula 53%, parked creep 0.3 cm in 4 s
+ALL PASS

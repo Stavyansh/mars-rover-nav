@@ -1,0 +1,76 @@
+logs: /tmp/explore_titfrp9e
+[ok] world 4121, goal (7, -10): arrived, 0.23 m from it; 35 m in 94 s, 3 routes; closest rock 1.70 m, steepest 20 deg, 24% of the way on truly forbidden ground;
+     worst slip 96%, 6 m rolled above 60% slip, wheels rolled 41 m; believes sand is 2.0 +- 1.5, truth 4.0
+[ok] world 4121, goal (-20, -22): arrived, 0.24 m from it; 33 m in 80 s, 3 routes; closest rock 1.08 m, steepest 18 deg, 0% of the way on truly forbidden ground;
+     worst slip 8%, 0 m rolled above 60% slip, wheels rolled 33 m; believes sand is 2.0 +- 1.5, truth 4.0
+     map: 19% seen; of that, found 98% of rock zones and 2% of steep zones; 1.3% of safe ground wrongly forbidden
+     planner: first search 18286 cells, 116 ms; new routes after that median 328 cells, 6 ms
+[ok] world 4122, goal (11, -20): arrived, 0.24 m from it; 44 m in 122 s, 20 routes; closest rock 1.66 m, steepest 22 deg, 12% of the way on truly forbidden ground;
+     worst slip 30%, 0 m rolled above 60% slip, wheels rolled 45 m; believes sand is 2.0 +- 1.5, truth 4.0
+[ok] world 4122, goal (-24, -16): arrived, 0.24 m from it; 51 m in 124 s, 4 routes; closest rock 1.73 m, steepest 22 deg, 8% of the way on truly forbidden ground;
+     worst slip 9%, 0 m rolled above 60% slip, wheels rolled 51 m; believes sand is 2.0 +- 1.5, truth 4.0
+     map: 23% seen; of that, found 96% of rock zones and 26% of steep zones; 2.1% of safe ground wrongly forbidden
+     planner: first search 17383 cells, 100 ms; new routes after that median 787 cells, 16 ms
+[ok] world 4123, goal (-27, 5): arrived, 0.24 m from it; 31 m in 80 s, 5 routes; closest rock 1.19 m, steepest 18 deg, 19% of the way on truly forbidden ground;
+     worst slip 55%, 0 m rolled above 60% slip, wheels rolled 31 m; believes sand is 2.0 +- 1.5, truth 4.0
+[ok] world 4123, goal (-20, -16): arrived, 0.24 m from it; 23 m in 61 s, 3 routes; closest rock 1.10 m, steepest 12 deg, 0% of the way on truly forbidden ground;
+     worst slip 8%, 0 m rolled above 60% slip, wheels rolled 23 m; believes sand is 2.0 +- 1.5, truth 4.0
+     map: 15% seen; of that, found 98% of rock zones and 19% of steep zones; 0.7% of safe ground wrongly forbidden
+     planner: first search 7895 cells, 51 ms; new routes after that median 582 cells, 8 ms
+[ok] world 4124, goal (2, -20): arrived, 0.18 m from it; 29 m in 67 s, 7 routes; closest rock 1.46 m, steepest 16 deg, 0% of the way on truly forbidden ground;
+     worst slip 9%, 0 m rolled above 60% slip, wheels rolled 29 m; believes sand is 2.0 +- 1.5, truth 4.0
+[FAIL] world 4124, goal (10, 16): stuck, 9.99 m from it; 49 m in 237 s, 49 routes; closest rock 0.92 m, steepest 22 deg, 67% of the way on truly forbidden ground;
+     worst slip 105%, 35 m rolled above 60% slip, wheels rolled 74 m; believes sand is 2.0 +- 1.5, truth 4.0
+     map: 30% seen; of that, found 84% of rock zones and 40% of steep zones; 3.7% of safe ground wrongly forbidden
+     planner: first search 8390 cells, 52 ms; new routes after that median 1516 cells, 29 ms
+[ok] world 4125, goal (-0, -9): arrived, 0.24 m from it; 31 m in 74 s, 4 routes; closest rock 1.27 m, steepest 16 deg, 7% of the way on truly forbidden ground;
+     worst slip 11%, 0 m rolled above 60% slip, wheels rolled 31 m; believes sand is 2.0 +- 1.5, truth 4.0
+[ok] world 4125, goal (28, 6): arrived, 0.24 m from it; 33 m in 77 s, 4 routes; closest rock 0.49 m, steepest 19 deg, 0% of the way on truly forbidden ground;
+     worst slip 9%, 0 m rolled above 60% slip, wheels rolled 34 m; believes sand is 2.0 +- 1.5, truth 4.0
+     map: 24% seen; of that, found 99% of rock zones and 35% of steep zones; 2.5% of safe ground wrongly forbidden
+     planner: first search 8801 cells, 56 ms; new routes after that median 964 cells, 15 ms
+[ok] world 4126, goal (1, -11): arrived, 0.24 m from it; 29 m in 63 s, 2 routes; closest rock 0.51 m, steepest 16 deg, 0% of the way on truly forbidden ground;
+     worst slip 6%, 0 m rolled above 60% slip, wheels rolled 29 m; believes sand is 2.0 +- 1.5, truth 4.0
+[ok] world 4126, goal (-11, 23): arrived, 0.24 m from it; 39 m in 100 s, 5 routes; closest rock 0.48 m, steepest 16 deg, 0% of the way on truly forbidden ground;
+     worst slip 9%, 0 m rolled above 60% slip, wheels rolled 40 m; believes sand is 2.0 +- 1.5, truth 4.0
+     map: 27% seen; of that, found 87% of rock zones and 50% of steep zones; 0.6% of safe ground wrongly forbidden
+     planner: first search 10699 cells, 78 ms; new routes after that median 458 cells, 10 ms
+FAILED
+logs: /tmp/explore_0xer5l5f
+[ok] world 4121, goal (7, -10): arrived, 0.24 m from it; 35 m in 77 s, 3 routes; closest rock 1.70 m, steepest 20 deg, 0% of the way on truly forbidden ground;
+     worst slip 24%, 0 m rolled above 60% slip, wheels rolled 35 m; believes sand is 2.0 +- 1.5, truth 1.0
+[ok] world 4121, goal (-20, -22): arrived, 0.23 m from it; 30 m in 71 s, 2 routes; closest rock 1.75 m, steepest 18 deg, 0% of the way on truly forbidden ground;
+     worst slip 22%, 0 m rolled above 60% slip, wheels rolled 30 m; believes sand is 2.0 +- 1.5, truth 1.0
+     map: 18% seen; of that, found 98% of rock zones and 14% of steep zones; 2.5% of safe ground wrongly forbidden
+     planner: first search 18335 cells, 80 ms; new routes after that median 161 cells, 2 ms
+[ok] world 4122, goal (11, -20): arrived, 0.24 m from it; 45 m in 118 s, 15 routes; closest rock 1.49 m, steepest 23 deg, 0% of the way on truly forbidden ground;
+     worst slip 15%, 0 m rolled above 60% slip, wheels rolled 46 m; believes sand is 2.0 +- 1.5, truth 1.0
+[ok] world 4122, goal (-24, -16): arrived, 0.24 m from it; 51 m in 124 s, 7 routes; closest rock 1.55 m, steepest 22 deg, 0% of the way on truly forbidden ground;
+     worst slip 15%, 0 m rolled above 60% slip, wheels rolled 51 m; believes sand is 2.0 +- 1.5, truth 1.0
+     map: 24% seen; of that, found 85% of rock zones and 97% of steep zones; 2.7% of safe ground wrongly forbidden
+     planner: first search 17397 cells, 62 ms; new routes after that median 927 cells, 9 ms
+[ok] world 4123, goal (-27, 5): arrived, 0.24 m from it; 31 m in 74 s, 4 routes; closest rock 1.22 m, steepest 18 deg, 0% of the way on truly forbidden ground;
+     worst slip 11%, 0 m rolled above 60% slip, wheels rolled 31 m; believes sand is 2.0 +- 1.5, truth 1.0
+[ok] world 4123, goal (-20, -16): arrived, 0.24 m from it; 24 m in 62 s, 3 routes; closest rock 1.08 m, steepest 12 deg, 0% of the way on truly forbidden ground;
+     worst slip 9%, 0 m rolled above 60% slip, wheels rolled 24 m; believes sand is 2.0 +- 1.5, truth 1.0
+     map: 15% seen; of that, found 98% of rock zones and 100% of steep zones; 2.8% of safe ground wrongly forbidden
+     planner: first search 7878 cells, 33 ms; new routes after that median 356 cells, 4 ms
+[ok] world 4124, goal (2, -20): arrived, 0.23 m from it; 27 m in 61 s, 4 routes; closest rock 0.73 m, steepest 16 deg, 0% of the way on truly forbidden ground;
+     worst slip 9%, 0 m rolled above 60% slip, wheels rolled 27 m; believes sand is 2.0 +- 1.5, truth 1.0
+[ok] world 4124, goal (10, 16): arrived, 0.24 m from it; 52 m in 134 s, 28 routes; closest rock 0.69 m, steepest 19 deg, 0% of the way on truly forbidden ground;
+     worst slip 38%, 0 m rolled above 60% slip, wheels rolled 52 m; believes sand is 2.0 +- 1.5, truth 1.0
+     map: 33% seen; of that, found 85% of rock zones and 100% of steep zones; 5.2% of safe ground wrongly forbidden
+     planner: first search 8390 cells, 32 ms; new routes after that median 1370 cells, 14 ms
+[ok] world 4125, goal (-0, -9): arrived, 0.24 m from it; 30 m in 71 s, 3 routes; closest rock 1.15 m, steepest 16 deg, 0% of the way on truly forbidden ground;
+     worst slip 12%, 0 m rolled above 60% slip, wheels rolled 30 m; believes sand is 2.0 +- 1.5, truth 1.0
+[ok] world 4125, goal (28, 6): arrived, 0.24 m from it; 33 m in 77 s, 6 routes; closest rock 0.50 m, steepest 19 deg, 0% of the way on truly forbidden ground;
+     worst slip 7%, 0 m rolled above 60% slip, wheels rolled 34 m; believes sand is 2.0 +- 1.5, truth 1.0
+     map: 24% seen; of that, found 99% of rock zones and 88% of steep zones; 3.6% of safe ground wrongly forbidden
+     planner: first search 8801 cells, 33 ms; new routes after that median 1110 cells, 10 ms
+[ok] world 4126, goal (1, -11): arrived, 0.23 m from it; 29 m in 64 s, 2 routes; closest rock 0.73 m, steepest 16 deg, 0% of the way on truly forbidden ground;
+     worst slip 8%, 0 m rolled above 60% slip, wheels rolled 29 m; believes sand is 2.0 +- 1.5, truth 1.0
+[ok] world 4126, goal (-11, 23): arrived, 0.24 m from it; 39 m in 98 s, 5 routes; closest rock 0.47 m, steepest 16 deg, 0% of the way on truly forbidden ground;
+     worst slip 7%, 0 m rolled above 60% slip, wheels rolled 39 m; believes sand is 2.0 +- 1.5, truth 1.0
+     map: 26% seen; of that, found 90% of rock zones and 86% of steep zones; 0.9% of safe ground wrongly forbidden
+     planner: first search 10596 cells, 44 ms; new routes after that median 498 cells, 6 ms
+ALL PASS

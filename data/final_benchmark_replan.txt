@@ -1,0 +1,7 @@
+24 trips on 6 worlds, 24 reached the goal, 2065 plans; costs always identical
+
+average                     A* cells  D* cells   A* ms   D* ms
+first plan                     26640     25535    85.1    78.3
+each later replan              12607       556    41.6     4.3
+whole trip                   1098789     72803    3623     445
+slowest later replan           45409      8619   158.4   170.1

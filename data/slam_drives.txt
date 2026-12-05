@@ -1,0 +1,8 @@
+logs: /tmp/record_1_ehckth
+world 5101: arrived arrived arrived arrived; 184 m, 454 s, 2273 frames, longest gap 0.20 s, 45446 IMU readings
+logs: /tmp/record_dpfdbkbn
+world 5102: arrived arrived arrived arrived; 212 m, 507 s, 2533 frames, longest gap 0.20 s, 50656 IMU readings
+logs: /tmp/record_slaonott
+world 5103: arrived arrived arrived arrived; 135 m, 317 s, 1588 frames, longest gap 0.20 s, 31746 IMU readings
+logs: /tmp/record_j9xsfau8
+world 5104: arrived arrived arrived arrived; 168 m, 377 s, 1888 frames, longest gap 0.20 s, 37751 IMU readings

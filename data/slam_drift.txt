@@ -1,0 +1,20 @@
+world 5101: 184 m, 2273 frames
+  wheels live error mean  1.18 m, worst  2.07 m ( 1.1%), end  2.07 m; height worst 0.44 m; heading worst  1.3 deg; 2226 keyframes, lost 0, loops 0 ok 0 refused; 0 ms, slowest 0
+  vision live error mean  0.80 m, worst  1.48 m ( 0.8%), end  0.79 m; height worst 0.46 m; heading worst  3.4 deg; 325 keyframes, lost 0, loops 0 ok 0 refused; 29 ms, slowest 38
+  fused  live error mean  0.24 m, worst  0.49 m ( 0.3%), end  0.37 m; height worst 0.50 m; heading worst  0.9 deg; 325 keyframes, lost 0, loops 0 ok 0 refused; 28 ms, slowest 35
+  slam   live error mean  0.17 m, worst  0.49 m ( 0.3%), end  0.11 m; height worst 0.50 m; heading worst  0.9 deg; 325 keyframes, lost 0, loops 75 ok 0 refused, worst loop 0.01 m; 29 ms, slowest 188
+world 5102: 212 m, 2533 frames
+  wheels live error mean  0.48 m, worst  0.96 m ( 0.5%), end  0.64 m; height worst 1.10 m; heading worst  1.1 deg; 2480 keyframes, lost 0, loops 0 ok 0 refused; 0 ms, slowest 0
+  vision live error mean  0.99 m, worst  2.91 m ( 1.4%), end  0.58 m; height worst 0.93 m; heading worst  5.2 deg; 408 keyframes, lost 0, loops 0 ok 0 refused; 29 ms, slowest 35
+  fused  live error mean  0.33 m, worst  1.02 m ( 0.5%), end  0.21 m; height worst 0.48 m; heading worst  1.4 deg; 408 keyframes, lost 0, loops 0 ok 0 refused; 29 ms, slowest 35
+  slam   live error mean  0.22 m, worst  1.02 m ( 0.5%), end  0.05 m; height worst 0.47 m; heading worst  1.4 deg; 408 keyframes, lost 0, loops 82 ok 0 refused, worst loop 0.01 m; 29 ms, slowest 223
+world 5103: 135 m, 1588 frames
+  wheels live error mean  0.16 m, worst  0.29 m ( 0.2%), end  0.24 m; height worst 0.23 m; heading worst  0.6 deg; 1537 keyframes, lost 0, loops 0 ok 0 refused; 0 ms, slowest 0
+  vision live error mean  0.37 m, worst  1.95 m ( 1.4%), end  1.95 m; height worst 0.23 m; heading worst  3.7 deg; 236 keyframes, lost 0, loops 0 ok 0 refused; 30 ms, slowest 37
+  fused  live error mean  0.13 m, worst  0.56 m ( 0.4%), end  0.56 m; height worst 0.31 m; heading worst  1.1 deg; 236 keyframes, lost 0, loops 0 ok 0 refused; 30 ms, slowest 36
+  slam   live error mean  0.05 m, worst  0.12 m ( 0.1%), end  0.07 m; height worst 0.30 m; heading worst  0.7 deg; 236 keyframes, lost 0, loops 71 ok 0 refused, worst loop 0.00 m; 30 ms, slowest 131
+world 5104: 168 m, 1888 frames
+  wheels live error mean  0.21 m, worst  0.52 m ( 0.3%), end  0.22 m; height worst 0.21 m; heading worst  0.9 deg; 1837 keyframes, lost 0, loops 0 ok 0 refused; 0 ms, slowest 0
+  vision live error mean  0.42 m, worst  1.21 m ( 0.7%), end  1.21 m; height worst 0.78 m; heading worst  4.1 deg; 285 keyframes, lost 0, loops 0 ok 0 refused; 28 ms, slowest 35
+  fused  live error mean  0.14 m, worst  0.38 m ( 0.2%), end  0.38 m; height worst 0.49 m; heading worst  1.1 deg; 285 keyframes, lost 0, loops 0 ok 0 refused; 28 ms, slowest 36
+  slam   live error mean  0.11 m, worst  0.23 m ( 0.1%), end  0.13 m; height worst 0.49 m; heading worst  0.6 deg; 285 keyframes, lost 0, loops 58 ok 0 refused, worst loop 0.01 m; 29 ms, slowest 157

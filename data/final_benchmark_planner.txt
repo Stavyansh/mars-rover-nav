@@ -1,0 +1,14 @@
+200 trips of 20 m or more; 7 had no safe route at all
+straight line crosses forbidden ground on 88% of the 193 possible trips
+
+on all possible trips       cost   length  on sand  max slope
+shortest                   104.9    40.6m     8.1m     18.1deg
+A*                          75.4    44.9m     3.3m     15.8deg
+
+on the 23 straight-safe     cost   length
+straight                    58.1    28.6m
+shortest                    59.9    29.1m
+A*                          49.1    30.4m
+
+A* never costs more than straight: True
+cells searched: A* 15649, Dijkstra 31494 (50% fewer), same cost every time

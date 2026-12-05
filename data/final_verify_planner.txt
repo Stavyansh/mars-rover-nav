@@ -1,0 +1,9 @@
+log: /tmp/verify_planner_hjg4287o.log
+[ok] costmap and 3D cost received
+[ok] published grid has the right forbidden cells
+[ok] goal (20, 22): 13 waypoints, cost 130.6, all on safe ground
+[ok] goal (0, -20): 6 waypoints, cost 41.9, all on safe ground
+[ok] goal (-20, 20): 9 waypoints, cost 88.1, all on safe ground
+[ok] goal on a rock is refused with an empty plan
+[ok] goal off the map is refused
+ALL PASS

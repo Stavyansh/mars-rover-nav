@@ -1,0 +1,9 @@
+log: /tmp/verify_drive_g_owczx9.log
+[ok] goal (20, 22): arrived, 0.25 m from it; 70.7 m in 162 s; off route mean 2 cm, max 14 cm; closest rock 0.94 m; steepest 18 deg, worst tilt 22 deg
+[ok] goal (-20, 20): arrived, 0.25 m from it; 43.3 m in 117 s; off route mean 5 cm, max 30 cm; closest rock 0.85 m; steepest 18 deg, worst tilt 26 deg
+[ok] goal (0, -20): arrived, 0.24 m from it; 47.5 m in 109 s; off route mean 2 cm, max 17 cm; closest rock 0.83 m; steepest 13 deg, worst tilt 15 deg
+[ok] an impossible goal cancels the drive and the rover stands still
+[ok] boxed in by unknown walls: status stuck, last command (0.0, 0.0)
+[ok] walls removed, new goal: arrived
+[ok] no node crashed during the run
+ALL PASS

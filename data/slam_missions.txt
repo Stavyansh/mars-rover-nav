@@ -1,0 +1,25 @@
+logs: /tmp/mission_so_3vhup
+[ok] world 5101, best, slam: value 19 of 26, visited H > C > E > G; 60 m in 184 s, 1.1 of 15 kJ left; closest rock 0.74 m, worst tilt 17 deg, farthest from a target 0.97 m, position off by 0.16 m on average, 0.37 m at worst
+[FAIL] world 5101, best, truth: value 17 of 26, visited C > E > G; 53 m in 150 s, 4.3 of 15 kJ left; closest rock 0.63 m, worst tilt 18 deg, farthest from a target 0.24 m, position off by 0.00 m on average, 0.00 m at worst; A NODE CRASHED
+FAILED
+logs: /tmp/mission_6exag3rl
+logs: /home/anshu/engineering-projects/mars-rover-nav/data/logs/mission_9p6avo3e
+[FAIL] world 5102, best, slam: value 19 of 42, visited G > B > F; 70 m in 220 s, 2.2 of 15 kJ left; closest rock 0.99 m, worst tilt 34 deg, farthest from a target 0.28 m, position off by 0.14 m on average, 0.42 m at worst
+[ok] world 5102, best, truth: value 23 of 42, visited G > B > F > A; 57 m in 170 s, 3.6 of 15 kJ left; closest rock 1.07 m, worst tilt 16 deg, farthest from a target 0.25 m, position off by 0.00 m on average, 0.00 m at worst
+FAILED
+logs: /home/anshu/engineering-projects/mars-rover-nav/data/logs/mission_02o56kky
+[ok] world 5103, best, slam: value 18 of 42, visited A > E > C; 82 m in 234 s, 2.1 of 15 kJ left; closest rock 0.99 m, worst tilt 19 deg, farthest from a target 0.95 m, position off by 0.13 m on average, 0.40 m at worst
+[ok] world 5103, best, truth: value 18 of 42, visited A > E > C; 57 m in 166 s, 4.9 of 15 kJ left; closest rock 0.98 m, worst tilt 18 deg, farthest from a target 1.03 m, position off by 0.00 m on average, 0.00 m at worst
+ALL PASS
+logs: /home/anshu/engineering-projects/mars-rover-nav/data/logs/mission_gjbjs5zk
+[ok] world 5104, best, slam: value 23 of 42, visited A > F > H > G; 77 m in 210 s, 1.8 of 15 kJ left; closest rock 1.46 m, worst tilt 15 deg, farthest from a target 1.08 m, position off by 0.05 m on average, 0.15 m at worst
+[ok] world 5104, best, truth: value 23 of 42, visited A > F > H > G; 76 m in 206 s, 1.8 of 15 kJ left; closest rock 0.91 m, worst tilt 15 deg, farthest from a target 0.98 m, position off by 0.00 m on average, 0.00 m at worst
+ALL PASS
+logs: /home/anshu/engineering-projects/mars-rover-nav/data/logs/mission_51j6d97m
+[ok] world 5105, best, slam: value 17 of 33, visited B > A > D; 87 m in 232 s, 1.8 of 15 kJ left; closest rock 0.78 m, worst tilt 18 deg, farthest from a target 0.34 m, position off by 0.11 m on average, 0.20 m at worst
+[ok] world 5105, best, truth: value 17 of 33, visited B > A > D; 87 m in 228 s, 1.8 of 15 kJ left; closest rock 0.99 m, worst tilt 17 deg, farthest from a target 0.25 m, position off by 0.00 m on average, 0.00 m at worst
+ALL PASS
+logs: /home/anshu/engineering-projects/mars-rover-nav/data/logs/mission_l2114dxt
+[ok] world 5106, best, slam: value 21 of 30, visited A > G > B > D; 77 m in 244 s, 0.9 of 15 kJ left; closest rock 0.74 m, worst tilt 21 deg, farthest from a target 0.73 m, position off by 0.08 m on average, 0.18 m at worst
+[ok] world 5106, best, truth: value 21 of 30, visited A > G > B > D; 79 m in 234 s, 1.6 of 15 kJ left; closest rock 0.44 m, worst tilt 21 deg, farthest from a target 0.71 m, position off by 0.00 m on average, 0.00 m at worst
+ALL PASS

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>mars_mission</name>
+  <version>0.1.0</version>
+  <description>Science targets and energy budget: which targets are worth visiting</description>
+  <maintainer email="todo@example.com">anshu</maintainer>
+  <license>MIT</license>
+  <exec_depend>mars_perception</exec_depend>
+  <exec_depend>mars_nav</exec_depend>
+  <exec_depend>mars_world</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
