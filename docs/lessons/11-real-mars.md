@@ -70,3 +70,4 @@ almost the same as ours.
     .venv/bin/python training/real.py zeroshot --test
     scripts/real_grid.sh; scripts/real_seeds.sh                # hours on one GPU
     .venv/bin/python scripts/plot_real.py
+    .venv/bin/python scripts/show_real.py --live              # watch it label photo after photo

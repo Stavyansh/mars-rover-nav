@@ -31,9 +31,33 @@ The rover finds its own position from camera, IMU and wheels (add `position:=tru
 
 ![SLAM position error](docs/img/slam.png)
 
-On real Curiosity photos (AI4Mars, NASA JPL, CC-BY-4.0, [doi:10.5281/zenodo.15995036](https://doi.org/10.5281/zenodo.15995036)), the simulation-trained network scores only 0.22 mean IoU on the expert test set. Trained on real labels, it scores 0.64. Starting from the simulation weights helped only when real labels were scarce: with 144 photos it scored 0.52 against 0.48, over 3 random subsets. Rocks stay hard, at 0.08. Details and limits: [lesson 11](docs/lessons/11-real-mars.md).
+### My terrain network on real Mars photos
 
-![Real Mars photos and the networks' labels](docs/img/real.png)
+![My network on real Curiosity photos, compared with expert labels](docs/img/real.gif)
+
+**What this compares.** My terrain network was trained only on simulated pictures. Here it labels real photos from NASA's Curiosity rover and is compared with labels drawn by Curiosity's rover planners, the experts. The photos and labels are from AI4Mars (NASA JPL, CC-BY-4.0, [doi:10.5281/zenodo.15995036](https://doi.org/10.5281/zenodo.15995036)). Each frame shows:
+
+1. the photo and the expert labels;
+2. my network as trained on simulation only;
+3. the same network trained further on 144 real photos;
+4. the same network trained further on all 14,464 real photos.
+
+None of the photos in the GIF were used in training. The number over each panel is how closely it agrees with the experts on that photo (IoU: 1 = identical, 0 = no overlap). Grey ground was not labelled: the rover's own body, ground beyond 30 m, or places where the experts disagreed.
+
+**Results on all 322 expert test photos** (mean IoU over soil, sand, bedrock, rock):
+
+| My network | Score |
+|---|---|
+| Simulation only | 0.22 |
+| + 144 real photos | 0.52 (mean of 3 random sets of 144) |
+| + all 14,464 real photos | 0.64 |
+
+- Simulation alone does not transfer. My simulated rocks and sand look too different from Mars.
+- A little real data fixes most of the gap.
+- With only 144 real photos, starting from the simulation network beat starting from scratch, 0.52 against 0.48. With more real photos, starting from simulation made no difference.
+- Rocks remain hard, at 0.08: they are small, and few test photos contain any.
+
+The GIF shows 3 s per photo; each network labels a photo in about 3 ms. Watch it live with `.venv/bin/python scripts/show_real.py --live`. Details and limits: [lesson 11](docs/lessons/11-real-mars.md).
 
 ![Map built by camera](docs/img/explored.png)
 ![What the network sees](docs/img/segmentation.png)
