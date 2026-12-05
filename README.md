@@ -2,7 +2,9 @@
 
 Status: all 10 stages done. Given science targets and a battery, the rover chooses which are worth visiting, works out its own position (SLAM), labels terrain with a neural network, builds its own map, feels how slippery sand is, and plans and replans its way there. Simulation only.
 
-![Simulated rover](docs/img/rover.jpg)
+![Demo: one full mission, 6x speed](docs/img/demo.gif)
+
+One full mission at 6x speed (simulated): Gazebo on the left; on the right, the camera with the AI's terrain classes, and the map the rover builds as it drives. The top line is the mission's own decisions. [Full-quality video (68 s, 3x speed)](docs/demo.mp4). Re-record it with `scripts/record_demo.sh` (needs an X11 desktop), then `python3 scripts/make_demo.py`.
 
 Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic.
 

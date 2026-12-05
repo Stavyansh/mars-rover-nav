@@ -26,6 +26,7 @@ def generate_launch_description():
         DeclareLaunchArgument("drive", default_value="true"),
         DeclareLaunchArgument("map", default_value="truth"),
         DeclareLaunchArgument("speed", default_value="0.5"),
+        DeclareLaunchArgument("rviz_config", default_value=str(here / "config" / "nav.rviz")),
         # Grouped so that turning off the rover's own RViz does not turn off ours.
         GroupAction([IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(rover)),
@@ -36,5 +37,5 @@ def generate_launch_description():
              condition=IfCondition(LaunchConfiguration("drive")),
              parameters=[sim_time, {"speed": ParameterValue(LaunchConfiguration("speed"), value_type=float)}]),
         Node(package="rviz2", executable="rviz2", condition=IfCondition(LaunchConfiguration("rviz")),
-             arguments=["-d", str(here / "config" / "nav.rviz")], parameters=[sim_time]),
+             arguments=["-d", LaunchConfiguration("rviz_config")], parameters=[sim_time]),
     ])
