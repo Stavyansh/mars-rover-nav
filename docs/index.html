@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mars rover autonomous navigation: how it works</title>
+<style>
+  :root {
+    --bg: #faf7f4; --panel: #ffffff; --ink: #1f1b18; --muted: #6b625b; --line: #e4dcd4;
+    --accent: #c2512b; --accent-soft: #f6e3da; --sense: #3f7cac; --think: #7a5bb5; --act: #2f8f6a; --nature: #8a7a6a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17130f; --panel: #221c17; --ink: #f1ebe5; --muted: #a99d92; --line: #3a312a;
+      --accent: #e8794f; --accent-soft: #3a2519; --sense: #6ea6d4; --think: #a58ae0; --act: #5cc39a; --nature: #b5a493;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1060px; margin: 0 auto; padding: 0 20px 80px; }
+  header.hero { padding: 48px 0 16px; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.5rem; margin: 64px 0 8px; }
+  h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  p.lead { font-size: 1.15rem; color: var(--muted); max-width: 760px; margin: 0 0 20px; }
+  .tag { display: inline-block; font-size: .78rem; padding: 2px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; letter-spacing: .02em; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  nav.toc a { color: var(--muted); text-decoration: none; font-size: .9rem; padding: 4px 10px; border-radius: 8px; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  figure { margin: 16px 0; }
+  figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+
+  /* the loop */
+  .loop { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 18px 0 12px; align-items: stretch; }
+  .loop button { position: relative; }
+  .loop button:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1rem; }
+  .node {
+    font: inherit; font-size: .9rem; text-align: left; cursor: pointer; color: var(--ink);
+    background: var(--panel); border: 1.5px solid var(--line); border-left: 5px solid var(--c, var(--accent));
+    border-radius: 10px; padding: 10px 12px; transition: transform .12s, box-shadow .12s, border-color .12s;
+  }
+  .node b { display: block; font-size: .95rem; }
+  .node span { color: var(--muted); font-size: .8rem; line-height: 1.35; display: block; }
+  .node:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+  .node[aria-pressed="true"] { border-color: var(--c, var(--accent)); box-shadow: 0 0 0 2px var(--c, var(--accent)) inset; }
+  .node:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .detail { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: start; }
+  .detail img { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+  .detail ul { padding-left: 20px; margin: 6px 0; }
+
+  /* system diagram */
+  .system { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+  .lane { background: var(--panel); border: 1px dashed var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .lane > small { font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: .72rem; color: var(--c); }
+  .flow { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+  code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .86em; background: var(--accent-soft); color: var(--ink); padding: 1px 5px; border-radius: 4px; }
+
+  /* timeline */
+  .timeline { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 14px; }
+  .timeline button { font: inherit; font-size: .88rem; cursor: pointer; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 99px; padding: 6px 14px; }
+  .timeline button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .timeline button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .kv { margin: 0 0 10px; }
+  .kv dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+  .kv dd { margin: 2px 0 0; }
+  .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 4px 0 14px; }
+  .progress > div { height: 100%; background: var(--accent); transition: width .25s; }
+  .navbtns { display: flex; gap: 8px; margin-top: 12px; }
+  .navbtns button { font: inherit; font-size: .88rem; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 12px; }
+
+  /* real mars */
+  .compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+  .stat { text-align: center; padding: 16px 10px; }
+  .stat .num { font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+  .stat .lbl { color: var(--muted); font-size: .9rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  footer { margin-top: 64px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 18px; }
+
+  @media (max-width: 820px) {
+    .loop { grid-template-columns: repeat(2, 1fr); }
+    .loop button::after { display: none; }
+    .system, .detail, .vgrid, .two, .compare { grid-template-columns: 1fr; }
+    h1 { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <span class="tag">Simulation · ROS 2 Jazzy · Gazebo Harmonic · PyTorch</span>
+  <h1>A Mars rover that drives itself</h1>
+  <p class="lead">A six-wheeled rover on a simulated Mars. It is given science targets and a battery, and it decides by
+    itself which targets are worth it, where it is, what the ground is, how slippery it is, and how to get there safely.
+    It was built in 11 versions, one ability at a time.</p>
+  <figure>
+    <img src="img/demo.gif" alt="One full mission: Gazebo on the left, the camera with terrain colours and the rover's own map on the right">
+    <figcaption><b>Sped up 6x.</b> One full mission (simulated). Left: the simulated planet. Right: what the camera sees, coloured by
+      the AI, and the map the rover builds as it drives. Top line: the mission's own decisions.</figcaption>
+  </figure>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#loop">1. The loop</a>
+  <a href="#system">2. The parts</a>
+  <a href="#versions">3. Version by version</a>
+  <a href="#real">4. Real Mars photos</a>
+  <a href="#results">5. Results</a>
+  <a href="#limits">6. Limits</a>
+</nav>
+
+<!-- 1. THE LOOP -->
+<section id="loop">
+  <h2>1. The idea in one loop</h2>
+  <p class="muted">Many times a second the rover goes round this loop. Click a step to see what it does.</p>
+  <div class="loop" id="loopNodes" role="group" aria-label="The rover's loop"></div>
+  <div class="card detail" id="loopDetail" aria-live="polite"></div>
+</section>
+
+<!-- 2. SYSTEM -->
+<section id="system">
+  <h2>2. The parts and how they talk</h2>
+  <p class="muted">Each box is a separate program (a ROS 2 <b>node</b>). They talk by sending messages on named channels
+    (<b>topics</b>). Click a box to see what it does, what it listens to and what it sends.</p>
+  <div class="system" id="systemLanes"></div>
+  <div class="card" id="nodeDetail" aria-live="polite"></div>
+  <p class="flow"><b>Two design rules.</b> Each algorithm is a plain Python file with no ROS in it, so it can be tested
+    without the simulator; the node is a thin wrapper. And every node asks one place where the rover is (the
+    <code>map → base_link</code> transform), so when SLAM replaced the simulator's position, nothing else had to change.</p>
+</section>
+
+<!-- 3. VERSIONS -->
+<section id="versions">
+  <h2>3. How it was built, version by version</h2>
+  <p class="muted">Each version added one ability and was tested before the next began. Planning came before the AI on
+    purpose: with a perfect map, early failures had to be planning or driving bugs, not the camera.</p>
+  <div class="timeline" id="timeline" role="group" aria-label="Versions"></div>
+  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+  <div class="card" id="versionDetail" aria-live="polite"></div>
+</section>
+
+<!-- 4. REAL MARS -->
+<section id="real">
+  <h2>4. Does it work on real Mars photos?</h2>
+  <p>The terrain network learned only from simulated pictures. Here it labels <b>real photos from NASA's Curiosity
+    rover</b>, and is compared with labels drawn by Curiosity's rover planners, the experts (AI4Mars dataset).</p>
+  <figure>
+    <img src="img/real.gif" alt="Real Curiosity photos with expert labels and three versions of the network">
+    <figcaption>3 s per photo. From left: the photo, the experts, my network trained on simulation only, after 144
+      real photos, after all 14,464 real photos. The number over each panel is how well it agrees with the experts on
+      that photo (1 = identical). Grey: not labelled. None of these photos were used in training.</figcaption>
+  </figure>
+  <p class="muted">Score on all 322 expert-labelled test photos (mean IoU over soil, sand, bedrock and rock; 1 is perfect):</p>
+  <div class="compare">
+    <div class="card stat"><div class="num">0.22</div><div class="lbl">simulation only</div></div>
+    <div class="card stat"><div class="num">0.52</div><div class="lbl">+ 144 real photos</div></div>
+    <div class="card stat"><div class="num">0.64</div><div class="lbl">+ all 14,464 real photos</div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>What it means</h3>
+      <ul>
+        <li><b>Simulation alone does not transfer.</b> My simulated rocks and sand look too different from Mars.</li>
+        <li><b>A little real data fixes most of the gap.</b> 10% of the photos already scored 0.63.</li>
+        <li><b>Starting from simulation helps only when real photos are scarce:</b> 0.52 against 0.48 from scratch with 144 photos, no difference with more.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why it is a fair test</h3>
+      <ul>
+        <li>Training and checking photos were split by <b>time</b>, not at random, so the network is never marked on
+          a place it has already seen.</li>
+        <li>The expert test set was used once per final network, never to choose settings.</li>
+        <li><b>Rocks stay hard</b> (0.08): they are small, and few test photos have any.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. RESULTS -->
+<section id="results">
+  <h2>5. Results at a glance</h2>
+  <p class="muted">All simulated, except the real-photo row. Worlds and photos used for these scores were never used
+    to tune anything.</p>
+  <div class="card" style="overflow-x:auto">
+    <table id="resultsTable">
+      <thead><tr><th>Version</th><th>Question</th><th>Answer</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. LIMITS -->
+<section id="limits">
+  <h2>6. What it does not do (yet)</h2>
+  <div class="two">
+    <div class="card">
+      <ul>
+        <li><b>Simulation only.</b> Nothing has run on a real rover.</li>
+        <li>The real-photo network is not on the rover: the simulated camera does not look like Curiosity's.</li>
+        <li>SLAM is given the start position and heading.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul>
+        <li>Simple physics: wheels do not dig in; sand slip follows one formula.</li>
+        <li>Energy numbers are assumptions; science targets come from the true map.</li>
+        <li>It does not drive up to a narrow gap to look. In one world that ended a mission with 0 points.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Code and lessons: <a href="https://github.com/Stavyansh/mars-rover-nav">github.com/Stavyansh/mars-rover-nav</a>.
+  Real photos and labels: AI4Mars, R. M. Swan, M. Ono, D. Atha et al., NASA JPL, CC-BY-4.0,
+  <a href="https://doi.org/10.5281/zenodo.15995036">doi:10.5281/zenodo.15995036</a>.
+  Built on ROS 2, Gazebo, PyTorch, ONNX and OpenCV.
+</footer>
+</main>
+
+<script>
+const REPO = "https://github.com/Stavyansh/mars-rover-nav/blob/main/";
+const lesson = (n, f) => `<a href="${REPO}docs/lessons/${f}">Lesson ${n}</a>`;
+
+/* ---------- 1. the loop ---------- */
+const LOOP = [
+  { name: "Sense", short: "camera, depth, IMU, wheels", c: "--sense", img: "img/rover_camera.jpg",
+    text: "The rover has a colour camera, a depth camera (distance to every pixel), an IMU (how it turns and which way is down) and wheel counters.",
+    points: ["Realistic noise is added on purpose: 2% image noise, depth error growing with distance.", "Everything arrives as ROS 2 messages from Gazebo."], ref: lesson(2, "02-rover.md") },
+  { name: "Where am I?", short: "SLAM", c: "--sense", img: "img/slam.png",
+    text: "There is no GPS on Mars. The rover tracks corners in the camera image, adds the IMU and the wheels, and corrects its drift when it recognises a place it has seen before.",
+    points: ["Visual odometry + IMU + wheels, fused.", "Loop closure and a pose graph remove drift.", "Worst error 0.12 to 1.02 m over drives of 135 to 212 m."], ref: lesson(10, "10-slam.md") },
+  { name: "What ground?", short: "neural network", c: "--think", img: "img/segmentation.png",
+    text: "A small neural network (U-Net) colours every camera pixel: soil, sand, bedrock, rock or sky.",
+    points: ["Trained on 1,120 simulated images labelled automatically.", "0.92 IoU on unseen worlds; 22 ms per image on the CPU."], ref: lesson(5, "05-seeing.md") },
+  { name: "Map", short: "cost of each square", c: "--think", img: "img/explored.png",
+    text: "Each labelled pixel plus its distance becomes a point on the map. Each 25 cm square gets a cost: steep, sandy, near a rock means expensive; too steep or a big rock means forbidden.",
+    points: ["Hundreds of noisy votes per square.", "Unknown ground is allowed but costs more."], ref: lesson(6, "06-mapping.md") },
+  { name: "Decide", short: "targets and route", c: "--think", img: "img/mission.png",
+    text: "The mission picks which science targets to visit with the battery it has. The planner finds the cheapest safe route, and repairs it quickly whenever the map changes (D* Lite).",
+    points: ["Exact choice over all target sets (orienteering problem).", "Replanning in about 4 ms instead of 42 ms."], ref: lesson(9, "09-mission.md") + " · " + lesson(7, "07-replanning.md") },
+  { name: "Act", short: "steer and drive", c: "--act", img: "img/drive.png",
+    text: "A pure-pursuit controller follows the route: aim at a point 0.8 m ahead, drive the arc to it. Six wheel speeds and four steering angles are sent to the motors.",
+    points: ["Stops if stuck, tilted, lost or off its route.", "Steered corner wheels, because tank steering failed on hills."], ref: lesson(4, "04-driving.md") },
+  { name: "Feel", short: "measure slip", c: "--act", img: "img/slip.png",
+    text: "If the wheels roll more than the rover moves, it is slipping. The rover learns how slippery each kind of ground is and makes all such ground costlier on the map.",
+    points: ["Learns only when climbing, and may only become more careful.", "Cut wheel spin on very slippery sand."], ref: lesson(8, "08-slip.md") },
+];
+
+/* ---------- 2. system ---------- */
+const LANES = [
+  { title: "Nature (simulator)", c: "--nature", nodes: [
+    { id: "gazebo", name: "Gazebo", short: "planet + physics", what: "Simulates terrain, gravity, wheels on ground and the sensors.", in: ["wheel commands"], out: ["camera/image", "camera/depth", "imu", "joint_states"] },
+    { id: "sand", name: "sand", short: "slippery sand", what: "Looks up the true ground under each wheel and tells Gazebo how much it slips. Plays the part of nature: the rover never sees this.", in: ["ground_truth/odom"], out: ["wheel slip (to Gazebo)"] },
+    { id: "battery", name: "battery", short: "energy used", what: "Counts the energy the wheels, computer and science use.", in: ["odom/wheel", "science_use"], out: ["battery"] } ] },
+  { title: "Seeing and position", c: "--sense", nodes: [
+    { id: "segmenter", name: "segmenter", short: "U-Net labels", what: "Runs the terrain network (ONNX) on every camera image.", in: ["camera/image"], out: ["camera/labels", "camera/overlay"] },
+    { id: "mapper", name: "mapper", short: "costmap", what: "Projects labelled pixels with their depth onto the map and turns them into costs.", in: ["camera/labels", "camera/depth", "slip"], out: ["costmap", "terrain", "ground_belief"] },
+    { id: "slam", name: "slam", short: "where am I", what: "Camera + IMU + wheels, loop closure and pose graph. Publishes the rover's position for everyone.", in: ["camera/image", "camera/depth", "imu", "odom/wheel"], out: ["TF map → base_link", "slam/pose", "slam/path"] } ] },
+  { title: "Decisions", c: "--think", nodes: [
+    { id: "mission", name: "mission", short: "which targets", what: "Chooses which targets to visit, in which order, with the energy left. Chooses again after every target.", in: ["costmap", "terrain", "battery", "nav_status"], out: ["goal_pose", "targets", "mission"] },
+    { id: "planner", name: "planner", short: "route (D* Lite)", what: "Finds the cheapest safe route on the costmap and repairs it when the map changes.", in: ["costmap", "goal_pose", "nav_status"], out: ["plan"] },
+    { id: "slip", name: "slip", short: "how slippery", what: "Compares how far the wheels rolled with how far the rover really moved, and learns a slipperiness per ground type.", in: ["odom/wheel", "TF position"], out: ["slip"] } ] },
+  { title: "Driving", c: "--act", nodes: [
+    { id: "follower", name: "follower", short: "pure pursuit", what: "Follows the route and stops when stuck, tilted, lost or off route.", in: ["plan", "TF position"], out: ["cmd_vel", "nav_status"] },
+    { id: "drive", name: "drive", short: "wheels + steering", what: "Turns one speed-and-turn command into six wheel speeds and four steering angles. Stops after 1 s without commands.", in: ["cmd_vel", "joint_states"], out: ["wheel commands", "odom/wheel"] } ] },
+];
+
+/* ---------- 3. versions ---------- */
+const VERSIONS = [
+  { v: "v1", name: "World", img: "img/top.jpg", added: "A random Mars generator: hills, craters, sand, bedrock and rocks, with the exact truth saved for scoring.",
+    could: "A repeatable planet for any seed number.", wrong: "Gazebo's ground was 12 cm off at the edges: 257 points have 256 gaps. Fixed: height error 25.8 mm → 0.9 mm.", f: "01-world.md" },
+  { v: "v2", name: "Rover", img: "img/rover.jpg", added: "A six-wheeled rocker-bogie rover with camera, depth camera and IMU. One command (speed, turn) drives all wheels.",
+    could: "Drive by keyboard; climbs 10 cm steps and 30° hills on hard ground.", wrong: "A 15 cm step was a guess and failed; the measured 10 cm became a rule for the planner.", f: "02-rover.md" },
+  { v: "v3", name: "Planning", img: "img/routes.png", added: "A costmap (slope, sand, rocks) and the A* search.",
+    could: "Find safe routes: 2.5x less sand for 11% more distance than the shortest safe route.", wrong: "Nothing big. The lesson: A*'s guess must never overestimate.", f: "03-planning.md" },
+  { v: "v4", name: "Driving", img: "img/drive.png", added: "A pure-pursuit route follower with safety stops.",
+    could: "First drives with no human: 3 trips, 162 m, within 0.25 m of every goal.", wrong: "The follower crashed after reporting \"stuck\" and the test still passed. Tests now fail if any program dies.", f: "04-driving.md" },
+  { v: "v5", name: "Seeing", img: "img/segmentation.png", added: "A U-Net terrain network trained on automatically labelled simulated images with random colours and light.",
+    could: "Label every pixel: 0.92 IoU on unseen worlds (a colour rule: 0.35).", wrong: "Some worlds never gave images: their sun was too bright for Gazebo. Fixed the cause instead of retrying.", f: "05-seeing.md" },
+  { v: "v6", name: "Mapping", img: "img/explored.png", added: "A live map built from the camera labels and depth, with realistic sensor noise.",
+    could: "Navigate from an empty map: 16 of 16 trips on 8 unseen worlds, about 560 m.", wrong: "The rover slid into a rock: tank steering could not turn on a hill. Redesigned with steered corner wheels, like real Mars rovers.", f: "06-mapping.md" },
+  { v: "v7", name: "Replanning", img: "img/explored.png", added: "D* Lite: a search that remembers, and only repairs what changed.",
+    could: "Replan in 4.3 ms instead of 41.6 ms, with exactly the same routes as A*.", wrong: "A tie-breaking bug sent routes in circles in 1 of 25 random tests; comparing with A* caught it.", f: "07-replanning.md" },
+  { v: "v8", name: "Slip", img: "img/slip.png", added: "Slippery sand in the simulator; the rover measures slip, learns it and avoids traps.",
+    could: "Feel how slippery sand is, and spin its wheels less on very slippery sand.", wrong: "Learning made it too bold: going downhill looked like \"not slippery\". Now it learns only when climbing.", f: "08-slip.md" },
+  { v: "v9", name: "Mission", img: "img/mission.png", added: "An energy model, exact choice of targets and a battery.",
+    could: "19.3 points against 15.4 for nearest-first over 40 worlds; 18 of 18 full missions safe.", wrong: "It gave up at the first blocked map and parked beside rocks. Now it waits for a better map and parks on safe ground.", f: "09-mission.md" },
+  { v: "v10", name: "SLAM", img: "img/slam.png", added: "Its own position from camera, IMU and wheels, with loop closure.",
+    could: "Missions without the simulator's position: 5 of 6 passed, the same as with the true position.", wrong: "The gyro was calibrated while the rover still rocked; good loop closures were refused. Both fixed.", f: "10-slam.md" },
+  { v: "v11", name: "Real Mars", img: "img/real.png", added: "Real Curiosity photos (AI4Mars), training on real labels, a fair test split.",
+    could: "Measured on real Mars: 0.22 from simulation alone, 0.64 after real training.", wrong: "Simulation alone does not transfer; rocks remain hard (0.08).", f: "11-real-mars.md" },
+];
+
+const RESULTS = [
+  ["v1 World", "Does Gazebo's ground match our map?", "0.9 mm height error"],
+  ["v2 Rover", "What can it climb?", "10 cm steps, 30° hills (hard ground)"],
+  ["v3 Planning", "Better than the shortest route?", "2.5x less sand, 11% longer"],
+  ["v4 Driving", "Can it follow a route alone?", "162 m, every goal within 0.25 m"],
+  ["v5 Seeing", "Can a network label the ground?", "0.92 IoU on unseen worlds"],
+  ["v6 Mapping", "Can it navigate by camera?", "16 of 16 trips, 8 unseen worlds"],
+  ["v7 Replanning", "Can it replan faster?", "4.3 ms against 41.6 ms, same routes"],
+  ["v8 Slip", "Can it feel slippery sand?", "Yes; less spin, but not more arrivals"],
+  ["v9 Mission", "Which targets are worth it?", "19.3 vs 15.4 points; 18 of 18 safe"],
+  ["v10 SLAM", "Can it find its own position?", "0.12 to 1.02 m worst error"],
+  ["v11 Real Mars", "Does it work on real photos?", "0.22 → 0.64 IoU (real photos)"],
+];
+
+/* ---------- rendering ---------- */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+function pick(group, btn) {
+  group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
+}
+
+function showLoop(i) {
+  const s = LOOP[i];
+  $("#loopDetail").innerHTML = `<div><h3>${i + 1}. ${s.name}</h3><p>${s.text}</p><ul>${s.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+    <p class="muted">More: ${s.ref}</p></div><img src="${s.img}" alt="${esc(s.name)}">`;
+}
+LOOP.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.className = "node";
+  b.style.setProperty("--c", `var(${s.c})`);
+  b.innerHTML = `<b>${s.name}</b><span>${s.short}</span>`;
+  b.onclick = () => { pick($("#loopNodes"), b); showLoop(i); };
+  $("#loopNodes").appendChild(b);
+});
+$("#loopNodes button").click();
+
+const allNodes = LANES.flatMap((l) => l.nodes);
+function showNode(n) {
+  const chips = (xs) => xs.map((x) => `<code>${esc(x)}</code>`).join(" ");
+  const from = allNodes.filter((m) => m !== n && m.out.some((o) => n.in.includes(o))).map((m) => m.name);
+  const to = allNodes.filter((m) => m !== n && m.in.some((i) => n.out.includes(i))).map((m) => m.name);
+  $("#nodeDetail").innerHTML = `<h3>${n.name}</h3><p>${n.what}</p>
+    <div class="vgrid"><dl class="kv"><dt>Listens to</dt><dd>${chips(n.in)}</dd>${from.length ? `<dd class="muted">from: ${from.join(", ")}</dd>` : ""}</dl>
+    <dl class="kv"><dt>Sends</dt><dd>${chips(n.out)}</dd>${to.length ? `<dd class="muted">to: ${to.join(", ")}</dd>` : ""}</dl></div>`;
+}
+LANES.forEach((lane) => {
+  const d = document.createElement("div");
+  d.className = "lane";
+  d.style.setProperty("--c", `var(${lane.c})`);
+  d.innerHTML = `<small>${lane.title}</small>`;
+  lane.nodes.forEach((n) => {
+    const b = document.createElement("button");
+    b.className = "node";
+    b.style.setProperty("--c", `var(${lane.c})`);
+    b.innerHTML = `<b>${n.name}</b><span>${n.short}</span>`;
+    b.onclick = () => { pick($("#systemLanes"), b); showNode(n); };
+    d.appendChild(b);
+  });
+  $("#systemLanes").appendChild(d);
+});
+$("#systemLanes button").click();
+
+let current = 0;
+function showVersion(i) {
+  current = i;
+  const v = VERSIONS[i];
+  pick($("#timeline"), $("#timeline").children[i]);
+  $("#bar").style.width = `${((i + 1) / VERSIONS.length) * 100}%`;
+  $("#versionDetail").innerHTML = `<div class="vgrid"><div>
+      <h3>${v.v}: ${v.name}</h3>
+      <dl class="kv"><dt>Added</dt><dd>${v.added}</dd></dl>
+      <dl class="kv"><dt>The rover could then</dt><dd>${v.could}</dd></dl>
+      <dl class="kv"><dt>What went wrong, and what changed</dt><dd>${v.wrong}</dd></dl>
+      <p class="muted">${lesson(i + 1, v.f)}</p>
+      <div class="navbtns"><button ${i === 0 ? "disabled" : ""} onclick="showVersion(${i - 1})">← Previous</button>
+      <button ${i === VERSIONS.length - 1 ? "disabled" : ""} onclick="showVersion(${i + 1})">Next →</button></div>
+    </div><img src="${v.img}" alt="${esc(v.name)}" style="width:100%;border-radius:8px;border:1px solid var(--line)"></div>`;
+}
+VERSIONS.forEach((v, i) => {
+  const b = document.createElement("button");
+  b.textContent = `${v.v} ${v.name}`;
+  b.onclick = () => showVersion(i);
+  $("#timeline").appendChild(b);
+});
+showVersion(0);
+
+RESULTS.forEach((r) => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = r.map((c, k) => (k === 0 ? `<td><b>${c}</b></td>` : `<td>${c}</td>`)).join("");
+  $("#resultsTable tbody").appendChild(tr);
+});
+</script>
+</body>
+</html>

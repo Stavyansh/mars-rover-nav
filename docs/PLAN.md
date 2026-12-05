@@ -107,7 +107,7 @@ settings. All three test versions (min1/2/3: how many experts had to agree) are 
 - SLAM is given the start position and heading. The map is not redrawn after a loop closure.
   position:=truth gives the old behaviour, the simulator's exact position.
 - Springs replace the differential of a real rover. Suspension arms have no collision shape.
-- Noise is added to image and depth by our own nodes (simple models). The IMU is perfect.
+- Noise is added to image, depth and IMU by our own nodes (simple models).
 - Gazebo has one friction for the whole heightmap. Slippery sand is added per wheel from the true ground
   label, as slip = rate * sin(climb). Wheels do not dig in, and flat sand hardly slips.
 - Energy constants are assumptions, and the battery uses the same formula as the mission planner.
