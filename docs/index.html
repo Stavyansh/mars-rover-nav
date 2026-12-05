@@ -306,7 +306,7 @@ td.num { font-weight: 600; }
         <h1>A rover that crosses a Mars it has never seen, by itself.</h1>
         <p class="abstract">Given science targets and a battery, a six-wheeled rover works out where it is, labels the ground with a neural network, maps it, feels slippery sand, and plans its way there. I built it in ROS 2 and Gazebo in eleven versions, and measured every result on worlds and photos it never trained on.</p>
         <div class="links">
-          <a class="button solid" href="https://github.com/Stavyansh/mars-rover-nav">Code and lessons on GitHub <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="button solid" href="https://github.com/Stavyansh/mars-rover-nav">Code on GitHub <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="button" href="demo.mp4">Full video, 68 s</a>
         </div>
         <figure class="plate">
@@ -455,7 +455,7 @@ td.num { font-weight: 600; }
     <section id="results" aria-labelledby="results-h">
       <div class="sec-head">
         <h2 id="results-h">Table of results</h2>
-        <p>All simulated except where marked. Worlds and photos used for these scores were never used to tune anything; each row links to its lesson with the full method and limits.</p>
+        <p>All simulated except where marked. Worlds and photos used for these scores were never used to tune anything; each row links to the code that produced it.</p>
       </div>
       <div class="sec-body" style="overflow-x:auto">
         <table id="results-table">
@@ -492,8 +492,12 @@ td.num { font-weight: 600; }
 </div>
 
 <script>
-const REPO = "https://github.com/Stavyansh/mars-rover-nav/blob/main/";
-const lessonLink = (n, f) => `<a href="${REPO}docs/lessons/${f}">Lesson ${n}</a>`;
+const TREE = "https://github.com/Stavyansh/mars-rover-nav/tree/main/";
+const CODE = { "01-world.md": "src/mars_world", "02-rover.md": "src/mars_rover", "03-planning.md": "src/mars_nav",
+  "04-driving.md": "src/mars_nav", "05-seeing.md": "training", "06-mapping.md": "src/mars_perception",
+  "07-replanning.md": "src/mars_nav", "08-slip.md": "src/mars_nav", "09-mission.md": "src/mars_mission",
+  "10-slam.md": "src/mars_slam", "11-real-mars.md": "training" };
+const lessonLink = (n, f) => `<a href="${TREE}${CODE[f]}">Code: ${CODE[f]}</a>`;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const mark = (m) => `<svg aria-hidden="true"><use href="#m-${m}"/></svg>`;
@@ -584,7 +588,7 @@ function showVersion(i) {
         <button ${i === VERSIONS.length - 1 ? "disabled" : ""} data-go="${i + 1}">Later</button>
       </div>
     </div>
-    <figure><img src="${v.img}" alt="${esc(v.name)}: figure from lesson ${i + 1}"></figure>`;
+    <figure><img src="${v.img}" alt="${esc(v.name)}: result figure"></figure>`;
   document.querySelectorAll("#vcard [data-go]").forEach((b) => b.addEventListener("click", () => showVersion(+b.dataset.go)));
 }
 showVersion(VERSIONS.length - 1);
@@ -726,7 +730,7 @@ const RESULTS = [
   ["v11 Real Mars", "Does it work on real photos?", "0.22, and 0.64 after real training", "11-real-mars.md", true],
 ];
 $("#results-table tbody").innerHTML = RESULTS.map((r) =>
-  `<tr><th scope="row"><a href="${REPO}docs/lessons/${r[3]}">${r[0]}</a></th><td>${r[1]}</td><td class="num">${r[2]}${r[4] ? '<span class="tag-real">real photos</span>' : ""}</td></tr>`).join("");
+  `<tr><th scope="row"><a href="${TREE}${CODE[r[3]]}">${r[0]}</a></th><td>${r[1]}</td><td class="num">${r[2]}${r[4] ? '<span class="tag-real">real photos</span>' : ""}</td></tr>`).join("");
 
 /* ---------- running head: where am I ---------- */
 const navLinks = [...document.querySelectorAll(".runhead nav a")];

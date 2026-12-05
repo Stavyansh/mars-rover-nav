@@ -113,7 +113,7 @@ settings. All three test versions (min1/2/3: how many experts had to agree) are 
 - Energy constants are assumptions, and the battery uses the same formula as the mission planner.
 - Science targets are made up from the true map.
 - The rover does not drive up to a narrow gap to inspect it. In world 4205 this ended a mission with 0 points.
-- The rover uses the simulation-trained network, which scores 0.22 on real Curiosity photos (lesson 11).
+- The rover uses the simulation-trained network, which scores 0.22 on real Curiosity photos (stage 11).
   A network trained on real photos exists but is not wired into the rover.
 - Rocks are smooth ellipsoids.
 - White pixels show in the top-down render on some steep ground. Cause not investigated.

@@ -6,7 +6,7 @@ __pycache__/
 .venv/
 data/
 *.pt
-# keep the small result summaries the README and lessons quote
+# keep the small result summaries the README quotes
 !data/
 data/*
 !data/*.txt
